@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "0.1.0-preview.20261207.1",
-  "tarball": "https://github.com/tnunamak/faravan-updates/releases/download/v0.1.0-preview.20261207.1/faravan-linux-x64-0.1.0-preview.20261207.1.tar.gz",
-  "sha256": "22b737afdba344bb7dc9cb0f1e53676b81bcbb7f734f16d0092311674bf9e022",
-  "size": 96795081,
-  "released": "2026-12-07T11:31:12.958Z",
-  "sourceSha": "eeb62564c5b3e3916b155e33334792a8c2f7b41d",
-  "privateHead": "8340a4c52da44316212829b9d764ffec09f1757a",
+  "version": "0.1.0-preview.20261207.2",
+  "tarball": "https://github.com/tnunamak/faravan-updates/releases/download/v0.1.0-preview.20261207.2/faravan-linux-x64-0.1.0-preview.20261207.2.tar.gz",
+  "sha256": "f6fe76f1778b7b525cc3668eb39573b8790a3b759b356b69362ad2fcfbd8b8eb",
+  "size": 96793846,
+  "released": "2026-12-07T12:38:46.475Z",
+  "sourceSha": "8f7c57fca4b7fbf9537b945e67046b5185b5305e",
+  "privateHead": "6559852d7314e94fe70003ee575371ad13adb0b3",
   "assets_schema": 1,
   "assets": [
     {
@@ -15,25 +15,25 @@
       "kind": "macos-app-zip",
       "channel": "preview-20261028",
       "bundleId": "com.sparekin.preview.20261028",
-      "url": "https://github.com/tnunamak/faravan-updates/releases/download/v0.1.0-preview.20261207.1/Sparekin-0.1.0-preview.20261207.1-universal-unsigned.zip",
-      "size": 234474599,
-      "sha256": "4f1e9e5fffbd9f57e51d3541f78ea1fa23b819c8bb0859f0c708bd31c5990dc8"
+      "url": "https://github.com/tnunamak/faravan-updates/releases/download/v0.1.0-preview.20261207.2/Sparekin-0.1.0-preview.20261207.2-universal-unsigned.zip",
+      "size": 234475179,
+      "sha256": "dd838ec1f92e0dc8a4d8f6a58d7003d5dde55fda1a5191b630f8cbbeab29cc2a"
     },
     {
       "platform": "linux",
       "arch": "x64",
       "kind": "tarball",
       "channel": "preview-20261028",
-      "url": "https://github.com/tnunamak/faravan-updates/releases/download/v0.1.0-preview.20261207.1/faravan-linux-x64-0.1.0-preview.20261207.1.tar.gz",
-      "size": 96795081,
-      "sha256": "22b737afdba344bb7dc9cb0f1e53676b81bcbb7f734f16d0092311674bf9e022"
+      "url": "https://github.com/tnunamak/faravan-updates/releases/download/v0.1.0-preview.20261207.2/faravan-linux-x64-0.1.0-preview.20261207.2.tar.gz",
+      "size": 96793846,
+      "sha256": "f6fe76f1778b7b525cc3668eb39573b8790a3b759b356b69362ad2fcfbd8b8eb"
     }
   ],
   "deb": {
     "arch": "x64",
     "channel": "preview-20261028",
-    "size": 71091328,
-    "sha256": "b59c65e50d94b0ae798ba19f466547e03213fc05af333d82be9dc287044afc61",
-    "file": "sparekin_0.1.0-preview.20261207.1_amd64.deb"
+    "size": 71088516,
+    "sha256": "8a4ae91437d82dbe5809abe68c1296bdb71b4c1da01aebed130949262a4e9ed2",
+    "file": "sparekin_0.1.0-preview.20261207.2_amd64.deb"
   }
 }
