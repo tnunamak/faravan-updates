@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "0.1.0-preview.20261225.3",
-  "tarball": "https://github.com/tnunamak/faravan-updates/releases/download/v0.1.0-preview.20261225.3/faravan-linux-x64-0.1.0-preview.20261225.3.tar.gz",
-  "sha256": "0c83546af23afb19b1b1b5c0e438b88fbd0db7063fda486437fdb7faf5fbdda8",
-  "size": 105181866,
-  "released": "2026-12-25T19:03:12.987Z",
-  "sourceSha": "4ccd6acd7c37e96dd8617d9b45324cfafae53465",
-  "privateHead": "4ccd6acd7c37e96dd8617d9b45324cfafae53465",
+  "version": "0.1.0-preview.20261225.5",
+  "tarball": "https://github.com/tnunamak/faravan-updates/releases/download/v0.1.0-preview.20261225.5/faravan-linux-x64-0.1.0-preview.20261225.5.tar.gz",
+  "sha256": "1a11638be4540c4c7bc08b7d3b7850e40d15a1e0bf8404feac4615f1ea452cf2",
+  "size": 105187005,
+  "released": "2026-12-26T04:23:50.137Z",
+  "sourceSha": "c5a04dcee2bf2699613113634fb6bf364671e30e",
+  "privateHead": "c5a04dcee2bf2699613113634fb6bf364671e30e",
   "assets_schema": 1,
   "assets": [
     {
@@ -15,25 +15,25 @@
       "kind": "macos-app-zip",
       "channel": "preview-20261028",
       "bundleId": "com.sparekin.preview.20261028",
-      "url": "https://github.com/tnunamak/faravan-updates/releases/download/v0.1.0-preview.20261225.3/Faravan-mac-arm64-0.1.0-preview.20261225.3.zip",
-      "size": 183735287,
-      "sha256": "865792fc78401a4f613560e5995073381fd27a13da1ebaa333de66af18d048ed"
+      "url": "https://github.com/tnunamak/faravan-updates/releases/download/v0.1.0-preview.20261225.5/Faravan-mac-arm64-0.1.0-preview.20261225.5.zip",
+      "size": 183739682,
+      "sha256": "7b01032c8de4a5c76d08dcc1b3788616a03b75a92a807c86ba8372783c2a6168"
     },
     {
       "platform": "linux",
       "arch": "x64",
       "kind": "tarball",
       "channel": "preview-20261028",
-      "url": "https://github.com/tnunamak/faravan-updates/releases/download/v0.1.0-preview.20261225.3/faravan-linux-x64-0.1.0-preview.20261225.3.tar.gz",
-      "size": 105181866,
-      "sha256": "0c83546af23afb19b1b1b5c0e438b88fbd0db7063fda486437fdb7faf5fbdda8"
+      "url": "https://github.com/tnunamak/faravan-updates/releases/download/v0.1.0-preview.20261225.5/faravan-linux-x64-0.1.0-preview.20261225.5.tar.gz",
+      "size": 105187005,
+      "sha256": "1a11638be4540c4c7bc08b7d3b7850e40d15a1e0bf8404feac4615f1ea452cf2"
     }
   ],
   "deb": {
     "arch": "x64",
     "channel": "preview-20261028",
-    "size": 76040332,
-    "sha256": "fc5d36dd4c7ede8426e0a8da3ae92800ff473d0bf03cf04bc461d8e1fc66d222",
-    "file": "faravan_0.1.0-preview.20261225.3_amd64.deb"
+    "size": 76042680,
+    "sha256": "af7af70aa21f84559134209e9d757ea0569b4d72fd704d24ef39e9c7628f2b06",
+    "file": "faravan_0.1.0-preview.20261225.5_amd64.deb"
   }
 }
