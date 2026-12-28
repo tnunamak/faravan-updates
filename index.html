@@ -4,8 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="/favicon.ico">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23ffb800%22%20stroke-width%3D%228%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M16%2032a16%2016%200%200%201%2032%200%22%2F%3E%3Cpath%20d%3D%22M8%2048h48%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
 <link rel="manifest" href="/manifest.webmanifest">
 <title>Join a Faravan circle</title>
@@ -22,7 +21,7 @@ a,button,textarea{touch-action:manipulation}:focus-visible,section:focus{outline
 .actions{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0}.note{border-left:4px solid #a66e12;background:#fff4dc;color:#654300;padding:14px;border-radius:4px;overflow-wrap:anywhere}
 .feedback{color:#465b69;font-size:.9rem;overflow-wrap:anywhere;min-height:1.55em}
 label{display:block;font-weight:650;margin-bottom:5px}textarea{width:100%;min-width:0;min-height:120px;border:1px solid #8d9fac;border-radius:8px;background:#fff;color:#17212b;padding:10px;resize:vertical}
-.feedback:empty{min-height:0;margin:0}.actions:not(:has(>:not([hidden]))){display:none}
+main:has(#about[hidden]) .feedback:empty{min-height:0;margin:0}.actions:not(:has(>:not([hidden]))){display:none}
 [hidden]{display:none!important}
 @media(max-width:650px){main{width:calc(100% - 24px);margin:20px auto}.panel{padding:18px}h1{font-size:1.7rem}.actions{flex-direction:column}.actions>*{width:100%}}
 @media(prefers-color-scheme:dark){:root{color:#edf2f5;background:#111a22}.panel{background:#17212b;border-color:#455864}.brand{color:#edf2f5}.muted,.feedback{color:#bdcbd5}button,.button{background:#9bd3f5;color:#102c3d;border-color:#9bd3f5}button.secondary,.button.secondary{background:#17212b;color:#9bd3f5}button:disabled{background:#293b48;color:#aebdc8;border-color:#647989}.note{background:#352a16;color:#ffe0a1;border-color:#e3b45f}textarea{background:#111a22;color:#edf2f5;border-color:#8d9fac}:focus-visible,section:focus{outline-color:#ffc078}}
@@ -32,7 +31,7 @@ label{display:block;font-weight:650;margin-bottom:5px}textarea{width:100%;min-wi
 <main class="panel">
 <p class="brand">Faravan <span class="muted" id="about">· Circle invitation</span></p>
 <h1 id="heading">You're invited to a Faravan circle</h1>
-<p>Give a friend's coding agent a job and get the work back. You don't need an account of your own.</p>
+<p id="offer">Give a friend's coding agent a job and get the work back. You don't need an account of your own.</p>
 <p id="identity">Faravan checks this invitation when you open it in the app.</p>
 <p id="expected">Check with the person who invited you if you weren't expecting this invitation.</p>
 <p id="private" class="muted">Keep this invitation private.</p>
@@ -78,14 +77,14 @@ label{display:block;font-weight:650;margin-bottom:5px}textarea{width:100%;min-wi
   const windows = !phone && (/Windows/i.test(platform) || (!platform && /Windows/i.test(ua)));
   const desktop = !phone && !windows;
   byId('get').hidden = true;
-  byId('open').hidden = !desktop;
+  byId('open').hidden = true; // until there is an invitation to open
   byId('install').hidden = !desktop;
   byId('paste').hidden = !desktop;
   byId('download-note').hidden = !desktop;
   byId('device-note').hidden = desktop;
   byId('device-note').textContent = phone
     ? 'Faravan runs on a computer for now. Open this link on your Mac or Linux computer to join.'
-    : windows ? "Lending isn't available on Windows yet. Open this invitation on a Mac or supported Linux computer." : '';
+    : windows ? "Faravan does not run on Windows yet. To borrow, open this invitation on a Mac with an Apple chip or on Ubuntu or Debian. To lend, use Ubuntu or Debian." : '';
   const fragment = location.hash;
   const shortCode = (/^\/i\/([a-z2-7]{10})$/.exec(location.pathname) || [])[1];
   // The same file is the public install page beside the release feed (scripts/release-candidate.mjs), for a friend whose
@@ -120,14 +119,15 @@ label{display:block;font-weight:650;margin-bottom:5px}textarea{width:100%;min-wi
   };
   const showLink = deepLink => {
     const open = byId('open');
+    open.hidden = !desktop || !deepLink;
     open.href = deepLink && desktop ? 'faravan://join?link=' + encodeURIComponent(fullLink) : '#paste';
     byId('copy').disabled = !deepLink;
     const email = byId('email');
-    email.hidden = !phone || !deepLink;
+    email.hidden = desktop || !deepLink;
     if (!deepLink) email.removeAttribute('href');
-    if (phone && deepLink) {
-      email.href = 'mailto:?subject=' + encodeURIComponent('Join my Faravan circle') +
-        '&body=' + encodeURIComponent(fullLink + '\n\nKeep this link private; it lets someone join your circle.');
+    if (!desktop && deepLink) {
+      email.href = 'mailto:?subject=' + encodeURIComponent('Faravan invitation') +
+        '&body=' + encodeURIComponent(fullLink + '\n\nOpen this link on a Mac or Linux computer. Keep it private: whoever has it can use the invitation.');
     }
   };
 
@@ -139,14 +139,27 @@ label{display:block;font-weight:650;margin-bottom:5px}textarea{width:100%;min-wi
     byId('manual').hidden = true;
     byId('invitation').value = '';
   };
-  const expire = () => {
+  // The reason stands where the invitation stood, and in the same letters.
+  const explain = (heading, text) => {
     invalidate();
-    byId('open').hidden = true;
-    byId('paste').hidden = true;
-    byId('get').hidden = true;
-    byId('install').hidden = true;
-    byId('download-note').hidden = true;
-    status.textContent = 'This invitation has expired. Ask the person who invited you for a new link.';
+    for (const id of ['offer', 'identity', 'expected', 'private', 'lan-notice', 'paste']) byId(id).hidden = true;
+    byId('heading').textContent = heading;
+    status.className = '';
+    status.textContent = text;
+  };
+  // This invitation will never work, so nothing here leads on: no install, nothing to copy or open.
+  const stop = (text, heading = 'This invitation doesn’t work.') => {
+    explain(heading, text);
+    for (const id of ['get', 'install', 'download-note', 'device-note']) byId(id).hidden = true;
+  };
+  // Whoever is installing when it runs out goes on: they need Faravan for the new link as well.
+  const expire = () => valid
+    ? explain('This invitation doesn’t work any more.', 'This invitation has expired. Ask the person who invited you for a new link. You can finish installing Faravan meanwhile.')
+    : stop('This invitation has expired. Ask the person who invited you for a new link.');
+  // The page took the invitation out of the address, so a reload has none. The link in the message still works.
+  const missing = () => {
+    explain('Open your invitation again.', 'This page has no invitation. That happens after a reload, or when only a part of the link was copied. Open the whole link again from the message you were sent. If it still does not work, ask for a new one.');
+    if (!desktop) byId('device-note').textContent = 'Faravan runs on Mac and Linux computers. Open the link from your message there.';
   };
   const stillValid = () => {
     if (!valid) return false;
@@ -231,10 +244,11 @@ label{display:block;font-weight:650;margin-bottom:5px}textarea{width:100%;min-wi
       byId('lan-notice').hidden = true;
     }
     byId('retry').hidden = true;
+    if (!fragment || fragment === '#') { missing(); return; }
     const [seed, coordinatorKey, ...extra] = fragment.slice(1).split('~');
-    if (extra.length || coordinatorKey !== undefined && !/^sha256:[0-9a-f]{64}$/.test(coordinatorKey)) { say('This invitation is malformed. Ask for a new link'); return; }
+    if (extra.length || coordinatorKey !== undefined && !/^sha256:[0-9a-f]{64}$/.test(coordinatorKey)) { stop('The link is not complete or was changed. Open it again from the message you were sent, or ask for a new one.'); return; }
     try { if (!/^[A-Za-z0-9_-]{43}$/.test(seed)) throw new Error('Invalid invitation'); decode(seed); }
-    catch { say('This invitation is malformed. Ask the person who invited you for a new link'); return; }
+    catch { stop('The link is not complete or was changed. Open it again from the message you were sent, or ask for a new one.'); return; }
     say('Checking this invitation…');
     let publication, deadline = null;
     const controller = typeof AbortController === 'function' ? new AbortController() : null;
@@ -257,22 +271,21 @@ label{display:block;font-weight:650;margin-bottom:5px}textarea{width:100%;min-wi
         return { publication: JSON.parse(text) };
       })()]);
       if (!current()) return;
-      if (answer.status === 404) { say('This invitation is not valid any more, or the link is not complete. Check the link, or ask the person who invited you for a new one.'); return; }
+      if (answer.status === 404) { stop('This invitation is not valid any more, or the link is not complete. Check the link, or ask the person who invited you for a new one.'); return; }
       if (answer.status === 410) { expire(); return; }
-      if (answer.status === 409) { say('This invitation was already used. Ask for a new one.'); return; }
+      if (answer.status === 409) { stop('This invitation was already used. Ask for a new one.'); return; }
       publication = answer.publication;
     } catch {
       if (!current()) return;
       byId('retry').hidden = false;
-      say('Could not reach this server to check the invitation. Retry. Open the original invitation link again if this keeps failing.');
+      say('Could not reach this server to check the invitation. Retry. Once it is checked, you can open or copy it here. If this keeps failing, open the original invitation link again.');
       return;
     } finally { if (deadline !== null && typeof clearTimeout === 'function') clearTimeout(deadline); }
     let result;
     try { result = await verifyPublication(publication, seed); }
     catch {
       if (!current()) return;
-      byId('heading').textContent = 'This invitation can’t be verified.';
-      say('It does not match the link you were sent, so it can’t be trusted. Ask the person who invited you for a new link.');
+      stop('It does not match the link you were sent, so it can’t be trusted. Ask the person who invited you for a new link.', 'This invitation can’t be verified.');
       return;
     }
     if (!current()) return;
@@ -294,7 +307,7 @@ label{display:block;font-weight:650;margin-bottom:5px}textarea{width:100%;min-wi
     if (installOnly) {
       document.title = byId('heading').textContent = 'Install Faravan';
       for (const id of ['about', 'identity', 'expected', 'private', 'copy', 'open']) byId(id).hidden = true;
-      byId('paste-steps').textContent = 'Open Faravan, paste the invitation that your friend sent you and press “Open invitation”. You can paste the whole message.';
+      byId('paste-steps').textContent = 'Open Faravan, paste the invitation that your friend sent you and press “Open invitation”. You can paste the whole message. A Mac only borrows for now. No invitation yet? On a Linux PC running Ubuntu or Debian, open Faravan, choose Circles, press “Start a circle”, then invite a friend.';
       if (!desktop) {
         byId('device-note').textContent = 'Faravan runs on Mac and Linux computers. Open this page there.';
         const email = byId('email');
@@ -306,8 +319,7 @@ label{display:block;font-weight:650;margin-bottom:5px}textarea{width:100%;min-wi
       showLink(false);
       globalThis.sparekinJoinReady = resolveShort(); // awaited by tests
     } else if (!fragment || fragment === '#') {
-      status.textContent = 'This invitation is missing. Ask the person who invited you for a new link';
-      showLink(false);
+      missing();
     } else {
       if (fragment.length > 32768 || !/^#invite=[A-Za-z0-9_-]+$/.test(fragment)) throw new Error('Invalid invitation');
       const bundle = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(decode(fragment.slice(8))));
@@ -321,9 +333,10 @@ label{display:block;font-weight:650;margin-bottom:5px}textarea{width:100%;min-wi
       }
     }
   } catch {
-    status.textContent = 'This invitation is malformed. Ask the person who invited you for a new link';
-    showLink(false);
+    stop('The link is not complete or was changed. Open it again from the message you were sent, or ask for a new one.');
   }
+  // The same link pasted into this tab changes only the part after the #, and the browser does not load the page again by itself.
+  globalThis.addEventListener?.('hashchange', () => { if (/^#(invite=|[A-Za-z0-9_-]{43}(~|$))/.test(location.hash)) location.reload(); });
   byId('retry').addEventListener('click', () => {
     if (shortCode && fragment) globalThis.sparekinJoinReady = resolveShort();
   });
@@ -357,9 +370,14 @@ label{display:block;font-weight:650;margin-bottom:5px}textarea{width:100%;min-wi
           // A browser cannot tell the two kinds of Mac apart, so the owner checks before a download that would not open.
           fits = 'For Macs with an Apple chip. To check yours, open the Apple menu and choose About This Mac: next to Chip it says Apple. This version does not run on a Mac with an Intel processor.';
         }
-      } else if (release.deb?.arch === 'x64') file = new URL(release.deb.file, release.tarball).href;
+      } else if (release.deb?.arch === 'x64') {
+        file = new URL(release.deb.file, release.tarball).href;
+        fits = 'For 64-bit Intel or AMD computers running Ubuntu or Debian.';
+      }
     } catch {
-      note.textContent = 'The download could not be loaded. Reload this page, or ask the person who invited you.';
+      note.textContent = installOnly
+        ? 'The download could not be loaded. Reload this page, or ask the person who invited you.'
+        : 'The download could not be loaded. Open your invitation link again from the message you were sent. Reloading this page does not bring the invitation back.';
       return;
     }
     if (typeof file !== 'string' || !file.startsWith(RELEASES)) {
