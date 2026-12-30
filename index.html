@@ -391,7 +391,7 @@ main:has(#about[hidden]) .feedback:empty{min-height:0;margin:0}.actions:not(:has
     note.hidden = !fits;
     steps.textContent = system === 'Mac'
       ? 'Open the download and move Faravan to your Applications folder. Open Faravan once. Your Mac says that it was not opened. Press “Done”, not “Move to Trash”.\nThen open System Settings, Privacy & Security, scroll down, and press “Open Anyway”. You only do this once.\nIf your Mac asks whether Faravan may find devices on your local network, press “Allow”. Without it, Faravan does not reach a friend’s computer in the same Wi-Fi.'
-      : 'Open the downloaded file and choose Install (Ubuntu or Debian). Then open Faravan from your applications menu.';
+      : 'Open the downloaded file and choose Install (Ubuntu or Debian). If Firefox asks what to open it with, choose App Center.\nIf you see folders instead of an Install button, find the file in Files, right-click it, and choose Open With, then App Center.\nUbuntu warns about every app from outside its App Center, and asks for your password. Then open Faravan from your applications menu.';
     steps.hidden = false;
   };
   globalThis.sparekinDownloadReady = offerDownload(); // awaited by tests
