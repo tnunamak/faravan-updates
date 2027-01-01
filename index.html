@@ -31,7 +31,7 @@ main:has(#about[hidden]) .feedback:empty{min-height:0;margin:0}.actions:not(:has
 <main class="panel">
 <p class="brand">Faravan <span class="muted" id="about">· Circle invitation</span></p>
 <h1 id="heading">You're invited to a Faravan circle</h1>
-<p id="offer">Give a friend's coding agent a job and get the work back. You don't need an account of your own.</p>
+<p id="offer">When a friend lends from a Linux PC, you can give their coding agent a job and get the work back. You don't need an account of your own.</p>
 <p id="identity">Faravan checks this invitation when you open it in the app.</p>
 <p id="expected">Check with the person who invited you if you weren't expecting this invitation.</p>
 <p id="private" class="muted">Keep this invitation private.</p>
@@ -307,7 +307,7 @@ main:has(#about[hidden]) .feedback:empty{min-height:0;margin:0}.actions:not(:has
     if (installOnly) {
       document.title = byId('heading').textContent = 'Install Faravan';
       for (const id of ['about', 'identity', 'expected', 'private', 'copy', 'open']) byId(id).hidden = true;
-      byId('paste-steps').textContent = 'Open Faravan, paste the invitation that your friend sent you and press “Open invitation”. You can paste the whole message. A Mac only borrows for now. No invitation yet? On a Linux PC running Ubuntu or Debian, open Faravan, choose Circles, press “Start a circle”, then invite a friend.';
+      byId('paste-steps').textContent = 'Open Faravan, paste the invitation that your friend sent you and press “Open invitation”. You can paste the whole message. A Mac only borrows for now. No invitation yet? On a Linux PC running Ubuntu or Debian, open Faravan, press “Start your own circle”, then invite a friend.';
       if (!desktop) {
         byId('device-note').textContent = 'Faravan runs on Mac and Linux computers. Open this page there.';
         const email = byId('email');
@@ -368,7 +368,9 @@ main:has(#about[hidden]) .feedback:empty{min-height:0;margin:0}.actions:not(:has
         if (mac?.arch === 'arm64') {
           label += ' (Apple chip)';
           // A browser cannot tell the two kinds of Mac apart, so the owner checks before a download that would not open.
-          fits = 'For Macs with an Apple chip. To check yours, open the Apple menu and choose About This Mac: next to Chip it says Apple. This version does not run on a Mac with an Intel processor.';
+          fits = 'For Macs with an Apple chip and macOS 14 or later. To check yours, open the Apple menu and choose About This Mac. Next to Chip it says Apple. This version does not run on a Mac with an Intel processor.';
+        } else {
+          fits = 'For Macs with macOS 14 or later. To check yours, open the Apple menu and choose About This Mac.';
         }
       } else if (release.deb?.arch === 'x64') {
         file = new URL(release.deb.file, release.tarball).href;
@@ -390,7 +392,7 @@ main:has(#about[hidden]) .feedback:empty{min-height:0;margin:0}.actions:not(:has
     note.textContent = fits;
     note.hidden = !fits;
     steps.textContent = system === 'Mac'
-      ? 'Open the download and move Faravan to your Applications folder. Open Faravan once. Your Mac says that it was not opened. Press “Done”, not “Move to Trash”.\nThen open System Settings, Privacy & Security, scroll down, and press “Open Anyway”. You only do this once.\nIf your Mac asks whether Faravan may find devices on your local network, press “Allow”. Without it, Faravan does not reach a friend’s computer in the same Wi-Fi.'
+      ? 'Open the download and move Faravan to your Applications folder. Open Faravan once. Your Mac says that it was not opened. Press “Done”, not “Move to Trash”.\nThen open System Settings, Privacy & Security, scroll down, and press “Open Anyway”. Confirm with your password if asked, then choose “Open”. Faravan opens a page in your browser. To come back later, open Faravan from Applications or use its icon at the top of the screen.\nIf your Mac asks whether Faravan may find devices on your local network, press “Allow”. Without it, Faravan does not reach a friend’s computer in the same Wi-Fi.'
       : 'Open the downloaded file and choose Install (Ubuntu or Debian). If Firefox asks what to open it with, choose App Center.\nIf you see folders instead of an Install button, find the file in Files, right-click it, and choose Open With, then App Center.\nUbuntu warns about every app from outside its App Center, and asks for your password. Then open Faravan from your applications menu.';
     steps.hidden = false;
   };
