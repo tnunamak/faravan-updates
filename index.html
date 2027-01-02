@@ -44,6 +44,7 @@ main:has(#about[hidden]) .feedback:empty{min-height:0;margin:0}.actions:not(:has
 </div>
 <section id="install" hidden>
 <h2>1. Install Faravan</h2>
+<p>Already have Faravan? Go to step 2. If the invitation does not open there, install this download first, then come back to this page.</p>
 <p id="download-note" class="muted" hidden></p>
 <a class="button" id="get" hidden>Download Faravan</a>
 <p id="install-steps" hidden></p>
@@ -278,7 +279,7 @@ main:has(#about[hidden]) .feedback:empty{min-height:0;margin:0}.actions:not(:has
     } catch {
       if (!current()) return;
       byId('retry').hidden = false;
-      say('Could not reach this server to check the invitation. Retry. Once it is checked, you can open or copy it here. If this keeps failing, open the original invitation link again.');
+      say('Could not reach the computer that this invitation comes from. It may be off or asleep. Ask the person who invited you to turn it on, then press “Retry check”. Once the invitation is checked, you can open or copy it here.');
       return;
     } finally { if (deadline !== null && typeof clearTimeout === 'function') clearTimeout(deadline); }
     let result;
@@ -343,7 +344,7 @@ main:has(#about[hidden]) .feedback:empty{min-height:0;margin:0}.actions:not(:has
   // The link hands the invitation to the Faravan app. Browsers give no signal when nothing handles it.
   byId('open').addEventListener('click', event => {
     if (!stillValid()) { event?.preventDefault(); return; }
-    status.textContent = 'Opening Faravan. If nothing happens, copy the invitation and paste it in the app.';
+    status.textContent = 'Opening Faravan. If your browser asks, choose Faravan, “Allow” or “Open”. If nothing happens, copy the invitation and paste it in the app.';
   });
   byId('email').addEventListener('click', event => {
     if (!installOnly && !stillValid()) event.preventDefault();
@@ -372,7 +373,7 @@ main:has(#about[hidden]) .feedback:empty{min-height:0;margin:0}.actions:not(:has
           // A browser cannot tell the two kinds of Mac apart, so the owner checks before a download that would not open.
           fits = 'For Macs with an Apple chip and macOS 14 or later. To check yours, open the Apple menu and choose About This Mac. Next to Chip it says Apple. This version does not run on a Mac with an Intel processor.';
         } else {
-          fits = 'For Macs with macOS 14 or later. To check yours, open the Apple menu and choose About This Mac.';
+          fits = 'For Macs with macOS 14 or later. To check yours, open the Apple menu and choose About This Mac. It shows the macOS version.';
         }
       } else if (release.deb?.arch === 'x64') {
         file = new URL(release.deb.file, release.tarball).href;
@@ -394,8 +395,8 @@ main:has(#about[hidden]) .feedback:empty{min-height:0;margin:0}.actions:not(:has
     note.textContent = fits;
     note.hidden = !fits;
     steps.textContent = system === 'Mac'
-      ? 'Open the download and move Faravan to your Applications folder. Open Faravan once. Your Mac says that it was not opened. Press “Done”, not “Move to Trash”.\nThen open System Settings, Privacy & Security, scroll down, and press “Open Anyway”. Confirm with your password if asked, then choose “Open”. Faravan opens a page in your browser. To come back later, open Faravan from Applications or use its icon at the top of the screen.\nIf your Mac asks whether Faravan may find devices on your local network, press “Allow”. Without it, Faravan does not reach a friend’s computer in the same Wi-Fi.'
-      : 'Open the downloaded file and choose Install (Ubuntu or Debian). If Firefox asks what to open it with, choose App Center.\nIf you see folders instead of an Install button, find the file in Files, right-click it, and choose Open With, then App Center.\nUbuntu warns about every app from outside its App Center, and asks for your password. Then open Faravan from your applications menu.';
+      ? 'The download is in your Downloads folder. If it is a zip file, open it to get the Faravan app. Then drag Faravan to your Applications folder. If your Mac asks because an older Faravan is there, choose “Replace”.\nOpen Faravan once from your Applications folder. Your Mac says that it was not opened. Press “Done”, not “Move to Trash”. Then open System Settings, Privacy & Security, scroll down, and press “Open Anyway”. Confirm with your password if asked, then choose “Open”. Faravan opens a page in your browser. To come back later, open Faravan from Applications or use its icon at the top of the screen.\nIf your Mac asks whether Faravan may find devices on your local network, press “Allow”. Without it, Faravan does not reach a friend’s computer in the same Wi-Fi.'
+      : 'This download is for Ubuntu and Debian. It doesn’t install on Fedora or another Linux without .deb packages.\nOpen the downloaded file and choose Install. If Firefox asks what to open it with, choose App Center.\nIf you see folders instead of an Install button, find the file in Files, right-click it, and choose Open With, then App Center.\nUbuntu warns about every app from outside its App Center, and asks for your password. Then open Faravan from your applications menu.';
     steps.hidden = false;
   };
   globalThis.sparekinDownloadReady = offerDownload(); // awaited by tests
