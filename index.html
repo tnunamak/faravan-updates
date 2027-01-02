@@ -52,8 +52,8 @@ main:has(#about[hidden]) .feedback:empty{min-height:0;margin:0}.actions:not(:has
 <h2>2. Paste your invitation</h2>
 <p id="paste-steps">Open Faravan, paste the invitation and press “Open invitation”. A Mac only borrows for now. On a Linux PC you can also lend: that choice is on when you join, so untick it if you only want to borrow.</p>
 <div class="actions">
-<button type="button" id="copy" disabled>Copy invitation</button>
-<a class="button secondary" id="open">Already installed? Open in Faravan</a>
+<a class="button" id="open">Open in Faravan</a>
+<button class="secondary" type="button" id="copy" disabled>Copy invitation</button>
 </div>
 </section>
 <section id="manual" hidden>
@@ -354,6 +354,8 @@ main:has(#about[hidden]) .feedback:empty{min-height:0;margin:0}.actions:not(:has
   const RELEASES = 'https://github.com/tnunamak/faravan-updates/releases/download/';
   const system = !desktop ? null : /Mac/i.test(platform + ' ' + ua) ? 'Mac' : /Linux/i.test(platform + ' ' + ua) ? 'Linux' : null;
   const offerDownload = async () => {
+    if (!installOnly && system) byId('paste-steps').textContent = system === 'Mac' ? 'Open Faravan, paste the invitation and press “Open invitation”. A Mac only borrows for now.'
+      : 'Open Faravan, paste the invitation and press “Open invitation”. On this computer you can also lend: that choice is on when you join, so untick it if you only want to borrow.';
     const note = byId('download-note'), steps = byId('install-steps'), get = byId('get');
     if (!system) { note.textContent = 'Faravan runs on Mac and Linux computers.'; return; }
     note.textContent = 'Looking for the download…';
